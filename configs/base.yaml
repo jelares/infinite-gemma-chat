@@ -1,0 +1,27 @@
+# Rolling self-summary at a 32k budget. Any key left out takes the default in igc/config.py.
+run_name: base
+seed: 0
+system_prompt: "You are talking with another instance of the same model. There is no task."
+opener: "Hello."
+thinking: false
+
+sampling:
+  temperature: 1.0
+  top_k: 64
+  top_p: 0.95
+  max_new_tokens: 1024     # per-turn cap; analyze.py reports how many turns hit it
+
+context:
+  budget_tokens: 32768
+  mode: summarize          # summarize | sliding_window | none
+  trigger_fraction: 0.75   # compact when the speaker's context passes this share of the budget
+  target_fraction: 0.30    # after compaction: memory + the most recent turns (kept verbatim) fit in this share
+  summary_max_tokens: 1024
+
+stop:
+  max_turns: null
+  max_hours: null
+
+activations:
+  layers: []               # e.g. [20, 41] to save a mean-pooled residual vector per turn
+  per_token: false         # large: about 1.5 MB per layer per turn

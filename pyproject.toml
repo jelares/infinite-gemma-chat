@@ -1,0 +1,22 @@
+[project]
+name = "infinite-gemma-chat"
+version = "0.1.0"
+description = "Two Gemma instances talking far past their context window"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "torch>=2.6",
+    "transformers>=5.5",
+    "accelerate",
+    "pyyaml",
+    "numpy",
+    "matplotlib",
+]
+
+[dependency-groups]
+dev = ["pytest"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.uv]
+package = false

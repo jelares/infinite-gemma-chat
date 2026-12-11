@@ -1,0 +1,12 @@
+# Tiny budget so several compactions happen within a couple of minutes.
+run_name: smoke
+sampling:
+  max_new_tokens: 128
+context:
+  budget_tokens: 2048
+  mode: summarize
+  trigger_fraction: 0.75
+  target_fraction: 0.30
+  summary_max_tokens: 256
+stop:
+  max_turns: 60

@@ -1,0 +1,7 @@
+# Control: same eviction as base.yaml, but the evicted turns are simply forgotten.
+run_name: sliding_window
+context:
+  budget_tokens: 32768
+  mode: sliding_window
+  trigger_fraction: 0.75
+  target_fraction: 0.30

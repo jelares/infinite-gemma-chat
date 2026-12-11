@@ -1,0 +1,6 @@
+# No compression: the full model context, untouched. The run stops with
+# reason "context_full" when the next turn would no longer fit.
+run_name: no_compression
+context:
+  budget_tokens: 131072
+  mode: none
